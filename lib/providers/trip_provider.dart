@@ -34,6 +34,10 @@ class TripProvider with ChangeNotifier {
     return trips.firstWhere((trip) => trip.id == tripId);
   }
 
+  Activity getActivityByIds({ required String activityId, required String tripId}) {
+    return getById(tripId).activities.firstWhere((activity) => activity.id == activityId);
+  }
+
   Future<void> fetchData() async {
     try {
       isLoading = true;

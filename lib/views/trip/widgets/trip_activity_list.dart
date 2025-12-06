@@ -1,6 +1,7 @@
 import 'package:first_project/models/activity_model.dart';
 import 'package:first_project/models/trip_model.dart';
 import 'package:first_project/providers/trip_provider.dart';
+import 'package:first_project/views/google_map/google_map_view.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -38,9 +39,15 @@ class TripActivityList extends StatelessWidget {
               ),
             ),
             key: ValueKey(activity.id),
-            child: Card(
-              child: ListTile(
-                title: Text(activity.name),
+            child: InkWell(
+              onTap: () => Navigator.pushNamed(context, GoogleMapView.routeName, arguments: {
+                'activityId': activity.id,
+                'tripId':trip.id
+              }),
+              child: Card(
+                child: ListTile(
+                  title: Text(activity.name),
+                ),
               ),
             ),
             confirmDismiss: (_) =>

@@ -5,6 +5,7 @@ import 'package:first_project/providers/city_provider.dart';
 import 'package:first_project/providers/trip_provider.dart';
 import 'package:first_project/views/404/not_found.dart';
 import 'package:first_project/views/city/widgets/city.dart';
+import 'package:first_project/views/google_map/google_map_view.dart';
 import 'package:first_project/views/trip/trip_view.dart';
 import 'package:first_project/views/trips/trips_view.dart';
 import 'package:provider/provider.dart';
@@ -54,7 +55,8 @@ class _DymaTripState extends State<DymaTrip> {
           CityView.routeName : (_) => CityView(),
           TripsView.routeName : (_) => TripsView(),
           TripView.routeName : (_) => TripView(),
-          ActivityFormView.routeName : (_) => ActivityFormView()
+          ActivityFormView.routeName : (_) => ActivityFormView(),
+          GoogleMapView.routeName : (_) => GoogleMapView(),
         },
         onUnknownRoute: (_) => MaterialPageRoute(
           builder: (_) => const NotFound(),
